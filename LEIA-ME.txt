@@ -1,0 +1,27 @@
+CONSELHEIRO CONTÁBIL RTC — PROTÓTIPO LOCAL
+
+Como abrir
+1. Extraia a pasta de entrega, se necessário.
+2. Abra index.html em um navegador atualizado.
+
+O que funciona
+- Chat de demonstração com respostas preparadas por assunto e links para fontes.
+- Seleção de vários arquivos XML de NF-e, NFC-e e NFS-e ou arrastar e soltar.
+- Extração local de identificação do documento, chave, número/série, data, emitente e destinatário, UF/município e totais.
+- Extração de dados por item: código/descrição, NCM, NBS, CFOP, quantidade e valores.
+- Leitura de campos RTC quando presentes no XML: CST, cClassTrib, base, percentuais e valores de IBS/CBS.
+- Exportação dos dados encontrados em CSV, com uma linha por item/documento.
+- Leitura feita no navegador. Os XMLs não são enviados nem armazenados pelo protótipo.
+
+Limites
+- O chat não usa IA; trabalha com respostas guiadas e conteúdo preparado.
+- A leitura XML é estrutural e genérica. Não valida schema, classificação fiscal, cálculo ou obrigação acessória.
+- Os serviços oficiais de cálculo e geração DANFSe ainda não estão conectados.
+- Campos ausentes podem decorrer de diferenças entre modelos e versões de leiaute.
+- Não use o CSV como apuração fiscal sem revisão profissional e validação no sistema oficial aplicável.
+
+Fontes principais
+- https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+- https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+- https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse
+- https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria
