@@ -1,0 +1,7 @@
+name = "conselheiro-rtc-api"
+main = "index.js"
+compatibility_date = "2026-11-30"
+
+[vars]
+ALLOWED_ORIGINS = "https://juniormenesespro-sketch.github.io,http://localhost:8000,http://127.0.0.1:8000"
+
