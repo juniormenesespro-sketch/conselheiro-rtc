@@ -1,26 +1,22 @@
 # Conselheiro Contábil RTC
 
-Protótipo web estático para apoiar a triagem de documentos fiscais relacionados à Reforma Tributária do Consumo.
+Protótipo estático, sem IA. Permite selecionar XMLs de NF-e, NFC-e e NFS-e, revisar dados e baixar um CSV. Também prepara e envia uma operação mínima à API oficial do Regime Regular após configurar um Cloudflare Worker e marcar a autorização na tela. Os XMLs são lidos localmente; não são enviados como arquivo.
 
-## O que oferece
+## Publicação no GitHub Pages
 
-- Seleção de vários XMLs de NF-e, NFC-e e NFS-e.
-- Extração estrutural de informações do documento e dos itens, incluindo campos IBS/CBS quando presentes.
-- Exportação dos dados encontrados em CSV.
-- Respostas guiadas de demonstração; o protótipo ainda não usa IA.
+1. Crie um repositório para o site e envie o conteúdo desta pasta para a branch `main`.
+2. Em Settings > Pages, selecione publicação por GitHub Actions.
+3. O workflow em `.github/workflows/pages.yml` publica o conteúdo após atualizações em `main`.
 
-## Privacidade e limites
+Antes da publicação pública, revise os arquivos do repositório e confirme que XMLs reais de clientes não foram incluídos. Não armazene documentos de clientes neste repositório.
 
-Os XMLs selecionados são lidos localmente no navegador e não são enviados ao repositório ou a um servidor pelo protótipo. Não inclua documentos reais de clientes neste repositório. A leitura é uma triagem estrutural: não valida leiautes fiscais, classificação, cálculo de tributos ou obrigações acessórias. Revise os resultados antes de qualquer uso contábil.
+A extração serve para triagem e não valida schema, classificação fiscal ou cálculos tributários.
 
-## Fontes
+## Integração da calculadora oficial
 
-- [Notícia da Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria)
-- [Portaria COTEC nº 342/2026 no DOU](https://www.in.gov.br/web/dou/-/portaria-cotec-n-342-de-12-de-novembro-de-2026-744398356)
-- [Calculadora RTC: regime regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular)
-- [Calculadora RTC: Simples Nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional)
-- [Gerador DANFSe RTC](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse)
+A API pública documentada pela Receita não permite chamada direta do domínio GitHub Pages por CORS. O Worker incluído em `worker/` encaminha apenas `POST /api/regime-geral` para a rota fixa da Receita. Consulte [worker/README.md](worker/README.md) para publicar gratuitamente e configurar o endereço na página **Fontes e sistemas**.
 
-## Publicação
+O cálculo exige revisão da data/hora, município de incidência, UF e dados por item. O protótipo não escolhe CST, cClassTrib, NCM/NBS nem base de cálculo automaticamente. O resultado pode incluir cálculos simulados ou inconsistências; confira os estados retornados pela API.
 
-O site é preparado para GitHub Pages por meio do workflow em `.github/workflows/pages.yml`. Após habilitar Pages com origem GitHub Actions, a URL padrão será `https://juniormenesespro-sketch.github.io/conselheiro-rtc/`.
+A rota online documentada atende ao Regime Regular. O endpoint do Simples Nacional e o gerador DANFSe não estão publicados nesta integração.
+
