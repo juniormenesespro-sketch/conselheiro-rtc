@@ -103,8 +103,6 @@
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
   document.getElementById('attachBtn').addEventListener('click',()=>showView('documentos'));
   document.getElementById('helpBtn').addEventListener('click',()=>{toast.textContent='Protótipo demonstrativo: sem IA conectada e sem cálculos oficiais nesta tela.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000)});
-  const fi=document.getElementById('fileInput'), result=document.getElementById('analysisResult');
-  document.getElementById('chooseFile').addEventListener('click',()=>fi.click());
   const fi=document.getElementById('fileInput'), result=document.getElementById('analysisResult');let parsedRows=[];
   document.getElementById('chooseFile').addEventListener('click',()=>fi.click());
   document.getElementById('dropZone').addEventListener('dragover',e=>{e.preventDefault();e.currentTarget.style.background='#f1f8eb'});
