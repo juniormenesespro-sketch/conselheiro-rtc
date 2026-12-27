@@ -2,12 +2,13 @@
   "use strict";
 
   const SETTING_KEY = "conselheiroRtcWorkerUrl";
+  const DEFAULT_WORKER_URL = "https://conselheiro-rtc-api.silly-lock.workers.dev";
   const rowsGetter = () => typeof window.getConselheiroRows === "function" ? window.getConselheiroRows() : [];
   const byId = (id) => document.getElementById(id);
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
   function savedBaseUrl() {
-    try { return localStorage.getItem(SETTING_KEY) || ""; } catch { return ""; }
+    try { return localStorage.getItem(SETTING_KEY) || DEFAULT_WORKER_URL; } catch { return DEFAULT_WORKER_URL; }
   }
 
   function normalizeBaseUrl(value) {
@@ -61,7 +62,7 @@
     panel.id = "rtcSetup";
     panel.className = "panel rtc-setup";
     panel.innerHTML = `<h3>Conectar à API oficial — Regime Regular</h3>
-      <p>A página estática precisa de um Worker para encaminhar a chamada à Receita. Publique o arquivo <code>worker/index.js</code> conforme o guia do projeto e cole abaixo o endereço <code>workers.dev</code>. <a href="https://github.com/juniormenesespro-sketch/conselheiro-rtc/blob/main/worker/README.md" target="_blank" rel="noreferrer">Abrir guia de publicação ↗</a></p>
+      <p>O endereço do Worker de integração já está preenchido. Após reivindicar a conta temporária da Cloudflare, use <b>Verificar conexão</b>. Se publicar um Worker próprio, troque pelo novo endereço. <a href="https://github.com/juniormenesespro-sketch/conselheiro-rtc/blob/main/worker/README.md" target="_blank" rel="noreferrer">Abrir guia de publicação ↗</a></p>
       <div class="rtc-setup-row"><input id="rtcWorkerUrl" type="url" placeholder="https://conselheiro-rtc-api.seu-subdominio.workers.dev" aria-label="Endereço do Cloudflare Worker"><button id="rtcSaveWorker">Salvar endereço</button><button id="rtcCheckWorker" class="secondary">Verificar conexão</button></div>
       <div id="rtcSetupMessage" class="rtc-message info">O endereço fica salvo somente neste navegador. Nenhum XML é enviado durante a verificação.</div>
       <p>O navegador lê os XMLs localmente. Ao solicitar cálculo, somente os campos da operação necessários ao Regime Regular seguem para a Cloudflare e para a API da Receita. Confira as políticas do provedor antes de usar dados de clientes.</p>`;
