@@ -13,12 +13,11 @@ Os XMLs são interpretados no navegador. Para calcular, o navegador envia os dad
 
 ## Publicação gratuita
 
-Esta entrega já foi publicada em uma conta temporária da Cloudflare para permitir a ativação sem compartilhar credenciais. A Cloudflare mantém a conta por até 60 minutos até que o destinatário abra o link de reivindicação, entre ou crie uma conta e aceite os termos e a política de privacidade. Depois de reivindicada, a URL `workers.dev` permanece a mesma.
+Esta entrega já foi publicada em uma conta temporária da Cloudflare para permitir a ativação sem compartilhar credenciais. A Cloudflare mantém a conta por até 60 minutos até que o destinatário abra o link de reivindicação, entre ou crie uma conta e aceite os termos e a política de privacidade. Depois de reivindicada, a URL `workers.dev` permanece a mesma. O link de reivindicação é compartilhado em separado e não deve ser incluído no repositório.
 
-1. Crie ou acesse uma conta Cloudflare e abra **Workers & Pages**.
-2. Instale Node.js se for usar o terminal. Nesta pasta, execute `npx wrangler login` e depois `npx wrangler deploy`.
-3. A primeira publicação mostra um endereço no formato `https://conselheiro-rtc-api.<seu-subdominio>.workers.dev`.
-4. Abra a página do Conselheiro, vá a **Fontes e sistemas**, informe esse endereço e salve. O botão **Verificar conexão** deve mostrar o serviço ativo.
+1. Abra o link de reivindicação enviado pelo responsável pelo projeto e conclua o login/aceite se quiser manter a conta.
+2. Abra o Conselheiro, vá a **Fontes e sistemas** e selecione **Verificar conexão**. O endereço da implantação temporária já está configurado no site.
+3. Para publicar mudanças futuras na sua conta, instale Node.js e execute `npx wrangler login` e `npx wrangler deploy` nesta pasta.
 
 O plano gratuito do Workers possui limite diário; o uso e as condições podem mudar. Não é necessário inserir token da Receita, chave de API ou dados de cliente no Worker.
 
