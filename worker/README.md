@@ -13,6 +13,8 @@ Os XMLs são interpretados no navegador. Para calcular, o navegador envia os dad
 
 ## Publicação gratuita
 
+Esta entrega já foi publicada em uma conta temporária da Cloudflare para permitir a ativação sem compartilhar credenciais. A Cloudflare mantém a conta por até 60 minutos até que o destinatário abra o link de reivindicação, entre ou crie uma conta e aceite os termos e a política de privacidade. Depois de reivindicada, a URL `workers.dev` permanece a mesma.
+
 1. Crie ou acesse uma conta Cloudflare e abra **Workers & Pages**.
 2. Instale Node.js se for usar o terminal. Nesta pasta, execute `npx wrangler login` e depois `npx wrangler deploy`.
 3. A primeira publicação mostra um endereço no formato `https://conselheiro-rtc-api.<seu-subdominio>.workers.dev`.
